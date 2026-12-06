@@ -235,6 +235,8 @@ struct RNNModel {
 RNNModel *rnnoise_model_from_buffer(const void *ptr, int len) {
   RNNModel *model;
   model = malloc(sizeof(*model));
+  if (model == NULL) return NULL;
+  model->file = NULL;
   model->blob = NULL;
   model->const_blob = ptr;
   model->blob_len = len;
@@ -312,6 +314,7 @@ DenoiseState *rnnoise_create(RNNModel *model) {
   int ret;
   DenoiseState *st;
   st = malloc(rnnoise_get_size());
+  if (st == NULL) return NULL;
   ret = rnnoise_init(st, model);
   if (ret != 0) {
     free(st);
